@@ -1,0 +1,30 @@
+{
+  "name": "auth-module-pro",
+  "version": "1.0.0",
+  "description": "Premium Authentication Module with JWT and Social Login support.",
+  "tags": ["auth", "jwt", "login", "security"],
+  "capabilities": [
+    {
+      "action": "register",
+      "description": "Registers a new user with email and password.",
+      "params": { "email": "string", "password": "password" }
+    },
+    {
+      "action": "login",
+      "description": "Authenticates user and returns a JWT token.",
+      "params": { "email": "string", "password": "password" }
+    }
+  ],
+  "dependencies": {
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.0",
+    "bcryptjs": "^2.4.3"
+  },
+  "integration": {
+    "type": "npm",
+    "entryPoint": "lib/index.js",
+    "setupCommands": ["npm install"],
+    "environmentVariables": ["JWT_SECRET"]
+  },
+  "aiInstructions": "Use the User model exported from models/User.js to customize profile fields. The login route is POST /api/auth/login."
+}

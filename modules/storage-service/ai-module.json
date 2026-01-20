@@ -1,0 +1,44 @@
+{
+    "name": "storage-module-supabase",
+    "version": "1.2.0",
+    "description": "Easily connect to Supabase storage and database.",
+    "tags": [
+        "database",
+        "supabase",
+        "postgres",
+        "storage"
+    ],
+    "capabilities": [
+        {
+            "action": "uploadFile",
+            "description": "Uploads a file to a specified bucket.",
+            "params": {
+                "file": "blob",
+                "bucket": "string"
+            }
+        },
+        {
+            "action": "upsertRecord",
+            "description": "Insert or update data in a table.",
+            "params": {
+                "table": "string",
+                "data": "object"
+            }
+        }
+    ],
+    "dependencies": {
+        "@supabase/supabase-js": "^2.0.0"
+    },
+    "integration": {
+        "type": "npm",
+        "entryPoint": "dist/client.js",
+        "setupCommands": [
+            "npm install @supabase/supabase-js"
+        ],
+        "environmentVariables": [
+            "SUPABASE_URL",
+            "SUPABASE_KEY"
+        ]
+    },
+    "aiInstructions": "Always use the singleton export to ensure one connection. Make sure RLS is enabled on the database."
+}

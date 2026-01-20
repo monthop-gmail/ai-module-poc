@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AI Module Specification",
+  "type": "object",
+  "required": ["name", "version", "description", "capabilities", "integration"],
+  "properties": {
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "description": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["action", "description"],
+        "properties": {
+          "action": { "type": "string" },
+          "description": { "type": "string" },
+          "params": { "type": "object" }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "integration": {
+      "type": "object",
+      "required": ["type", "entryPoint"],
+      "properties": {
+        "type": { "enum": ["npm", "pypi", "source", "docker"] },
+        "entryPoint": { "type": "string" },
+        "setupCommands": { "type": "array", "items": { "type": "string" } },
+        "environmentVariables": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "aiInstructions": {
+      "type": "string",
+      "description": "Specific instructions for the AI on how to use this module best."
+    }
+  }
+}
